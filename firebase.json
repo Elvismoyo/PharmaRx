@@ -1,0 +1,63 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "server/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "function": {
+          "functionId": "api",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "functions": {
+    "source": "server",
+    "runtime": "nodejs22",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "tests",
+      "*.log",
+      "**/*.pem",
+      "**/*.key",
+      "**/*.p12",
+      "**/*.pfx",
+      "**/*.jks",
+      "**/.npmrc",
+      "**/*adminsdk*.json",
+      "**/*credential*.json",
+      "**/*service*ccount*.json",
+      "**/*secret*.json",
+      "**/secrets/**",
+      "**/*.zip",
+      "**/*.dump",
+      "**/*serviceAccount*.json",
+      "**/*firebase-adminsdk*.json",
+      ".env*",
+      "development.mjs"
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "firestore": {
+      "port": 8180
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
+}

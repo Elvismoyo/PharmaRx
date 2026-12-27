@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function own() {
+      return request.auth != null && profile().role.lower() == 'patient'
+        && resource.data.patientUid == request.auth.uid;
+    }
+    function sameStore() {
+      let pharmacy = profile().get('pharmacyId',profile().get('defaultPharmacyId',''));
+      return pharmacy is string && pharmacy.size() > 0 && resource.data.pharmacyId == pharmacy;
+    }
+    function pharmacist() {
+      return request.auth != null && profile().role.lower() in ['pharmacist','rph'] && sameStore();
+    }
+    function staff() {
+      return pharmacist() || (request.auth != null &&
+        profile().role.lower() in ['tech','pharmacy tech','pharmacy_tech','technician'] && sameStore());
+    }
+
+    match /users/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    match /prescriptions/{rxId} { allow read: if own() || pharmacist(); }
+    match /refillRequests/{reqId} { allow read: if staff(); }
+    match /inventory/{itemId} { allow read: if staff(); }
+
+    // No direct client writes, no reads of server-only test sessions.
+    match /{other=**} { allow read, write: if false; }
+  }
+}

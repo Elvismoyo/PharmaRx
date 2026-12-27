@@ -1,0 +1,121 @@
+.connection {
+  margin: -9px 0 22px;
+  font-size: 0.9rem;
+}
+.connection-line,
+.mode,
+.launch-role,
+.launch-role a,
+.connect-toggle,
+.sync-warning {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.connection-line {
+  gap: 18px;
+  min-height: 40px;
+}
+.mode {
+  color: var(--dark-violet);
+  white-space: nowrap;
+}
+.connected .mode {
+  color: #006a51;
+}
+.interrupted .mode {
+  color: #965315;
+}
+.connect-help,
+.launch-role span {
+  color: var(--sub);
+}
+.connect-toggle {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 1px solid #d6d1f4;
+  border-radius: 11px;
+  background: white;
+  padding: 9px 15px;
+  color: var(--dark-violet);
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+.connect-toggle:hover {
+  background: var(--tint);
+  border-color: var(--violet);
+}
+.launch-role {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.launch-role a {
+  gap: 5px;
+  font-weight: 700;
+  color: var(--dark-violet);
+  text-decoration: none;
+}
+.launch-role a:hover {
+  text-decoration: underline;
+}
+.sync-warning {
+  background: #fff5e1;
+  color: #773e11;
+  padding: 12px 16px;
+  border-radius: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress-icon {
+    animation: connect-spin 1s linear infinite;
+  }
+  @keyframes connect-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+@media (max-width: 850px) {
+  .connection {
+    margin: 0 0 18px;
+    font-size: 0.875rem;
+  }
+  .connection-line {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+  }
+  .connect-toggle {
+    grid-area: 1/2;
+    padding: 10px 12px;
+  }
+  .connect-help,
+  .launch-role {
+    grid-column: 1/-1;
+  }
+  .launch-role {
+    column-gap: 20px;
+    row-gap: 1px;
+  }
+  .launch-role a {
+    min-height: 36px;
+  }
+}
+@media (max-width: 560px) {
+  .launch-role span {
+    width: 100%;
+  }
+}
+@media (max-width: 370px) {
+  .connection {
+    font-size: 0.8rem;
+  }
+  .connect-toggle {
+    padding-inline: 8px;
+  }
+  .mode {
+    gap: 4px;
+  }
+}
